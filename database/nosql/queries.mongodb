@@ -1,0 +1,11 @@
+// Nombre total de documents
+db.geolocation.countDocuments()
+
+// Exemple document
+db.geolocation.findOne()
+
+// Villes distinctes
+db.geolocation.distinct("geolocation_city")
+
+// Nombre de villes
+db.geolocation.distinct("geolocation_city").length
