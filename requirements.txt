@@ -1,0 +1,10 @@
+pandas
+numpy
+sqlalchemy
+psycopg2-binary
+pymongo
+fastapi
+uvicorn
+python-dotenv
+pydantic
+pytest
