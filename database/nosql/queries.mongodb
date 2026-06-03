@@ -1,11 +1,88 @@
-// Nombre total de documents
+// Projet Bloc 1 : Olist Data Platform
+// Requêtes MongoDB — données de géolocalisation
+
+
+// Utiliser la base
+use("ecommerce_analytics")
+
+// 1. Nombre total de documents
 db.geolocation.countDocuments()
 
-// Exemple document
+// 2. Exemple d'un document
 db.geolocation.findOne()
 
-// Villes distinctes
-db.geolocation.distinct("geolocation_city")
-
-// Nombre de villes
+// 3. Nombre de villes distinctes
 db.geolocation.distinct("geolocation_city").length
+
+// 4. Nombre d'États distincts
+db.geolocation.distinct("geolocation_state").length
+
+// 5. Top 10 des États avec le plus de points de géolocalisation
+db.geolocation.aggregate([
+  {
+    $group: {
+      _id: "$geolocation_state",
+      total_locations: { $sum: 1 }
+    }
+  },
+  {
+    $sort: { total_locations: -1 }
+  },
+  {
+    $limit: 10
+  }
+])
+
+// 6. Top 10 des villes avec le plus de points de géolocalisation
+db.geolocation.aggregate([
+  {
+    $group: {
+      _id: "$geolocation_city",
+      total_locations: { $sum: 1 }
+    }
+  },
+  {
+    $sort: { total_locations: -1 }
+  },
+  {
+    $limit: 10
+  }
+])
+
+// 7. Recherche des points de géolocalisation de São Paulo
+db.geolocation.find(
+  { geolocation_city: "sao paulo" },
+  {
+    geolocation_zip_code_prefix: 1,
+    geolocation_lat: 1,
+    geolocation_lng: 1,
+    geolocation_city: 1,
+    geolocation_state: 1
+  }
+).limit(5)
+
+// 8. Recherche par code postal
+db.geolocation.find(
+  { geolocation_zip_code_prefix: 1001 }
+).limit(5)
+
+// 9. Agrégation par ville et État avec position moyenne
+db.geolocation.aggregate([
+  {
+    $group: {
+      _id: {
+        city: "$geolocation_city",
+        state: "$geolocation_state"
+      },
+      total_locations: { $sum: 1 },
+      avg_lat: { $avg: "$geolocation_lat" },
+      avg_lng: { $avg: "$geolocation_lng" }
+    }
+  },
+  {
+    $sort: { total_locations: -1 }
+  },
+  {
+    $limit: 10
+  }
+])

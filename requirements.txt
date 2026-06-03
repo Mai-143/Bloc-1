@@ -8,3 +8,5 @@ uvicorn
 python-dotenv
 pydantic
 pytest
+httpx
+httpx2
